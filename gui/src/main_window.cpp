@@ -1304,7 +1304,11 @@ QString MainWindow::engine_status_text() const {
 }
 
 QString MainWindow::default_engine_path() {
-    const QString executable_name = QStringLiteral("localchessengine");
+    #ifdef Q_OS_WIN
+const QString executable_name = QStringLiteral("localchessengine.exe");
+#else
+const QString executable_name = QStringLiteral("localchessengine");
+#endif
     const QDir app_dir{QCoreApplication::applicationDirPath()};
     QStringList candidates;
     candidates.push_back(app_dir.absoluteFilePath(executable_name));
